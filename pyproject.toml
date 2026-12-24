@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audiobook-python"
+version = "0.2.0"
+description = "Extract text from a PDF and convert it to an MP3 audiobook using Google Text-to-Speech."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "harshit2k9" }]
+keywords = ["audiobook", "pdf", "text-to-speech", "gtts"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "pdfplumber>=0.11,<1",
+  "gTTS>=2.5,<3",
+  "pydub>=0.25,<1",
+]
+
+[project.optional-dependencies]
+ocr = ["pytesseract>=0.3,<1", "pdf2image>=1.17,<2", "Pillow>=10,<12"]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[project.scripts]
+audiobook = "audiobook.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
