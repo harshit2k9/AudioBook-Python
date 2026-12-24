@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "audiobook-python"
-version = "0.2.0"
+version = "0.2.1"
 description = "Extract text from a PDF and convert it to an MP3 audiobook using Google Text-to-Speech."
 readme = "README.md"
 requires-python = ">=3.10"
